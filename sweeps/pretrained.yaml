@@ -1,0 +1,24 @@
+# Model 2 again, after a bug fix: in the first sweep (grid.yaml) the pretrained model
+# trained in eval mode, i.e. without dropout (from_pretrained returns eval mode).
+# Same search space as grid.yaml, so models 1 and 2 stay comparable. 5 x 2 = 10 runs
+program: src/train.py
+project: nlp-proj2
+method: grid
+metric:
+  name: best_val_acc
+  goal: maximize
+parameters:
+  model:
+    value: pretrained
+  learning_rate:
+    values: [0.00001, 0.00003, 0.0001, 0.0003, 0.001]
+  batch_size:
+    values: [16, 32]
+command:
+  - ${env}
+  - python
+  - -m
+  - src.train
+  - ${args}
+  - --tags
+  - sweep

@@ -1,0 +1,26 @@
+# Models 1 and 2 with the same search space (fair comparison), grid search with seed 42.
+# Question: which learning rate and batch size work best for each model?
+# Learning rates in half-decade steps from 1e-5 to 1e-3: the RoBERTa paper finetunes
+# with 1e-5 to 3e-5, a model trained from random weights usually needs more.
+# Batch sizes 16 and 32 as in the RoBERTa paper. 2 x 5 x 2 = 20 runs
+program: src/train.py
+project: nlp-proj2
+method: grid
+metric:
+  name: best_val_acc
+  goal: maximize
+parameters:
+  model:
+    values: [random, pretrained]
+  learning_rate:
+    values: [0.00001, 0.00003, 0.0001, 0.0003, 0.001]
+  batch_size:
+    values: [16, 32]
+command:
+  - ${env}
+  - python
+  - -m
+  - src.train
+  - ${args}
+  - --tags
+  - sweep
