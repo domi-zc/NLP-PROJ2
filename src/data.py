@@ -1,4 +1,6 @@
-"""ART data: load the parquet files, turn each pair into two stories, build batches."""
+"""
+ART data: load the parquet files, turn each pair into two stories, build batches.
+"""
 
 from pathlib import Path
 
@@ -11,7 +13,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 ART_DIR = DATA_DIR / "art"
 SPLITS = ["train", "validation", "test"]
 HYPOTHESES = ["hypothesis_1", "hypothesis_2"]
-MODEL_NAME = "FacebookAI/roberta-base"  # models 1 and 2 share this tokenizer
+MODEL_NAME = "FacebookAI/roberta-base"
 
 
 def load_splits() -> DatasetDict:
@@ -23,12 +25,16 @@ def load_splits() -> DatasetDict:
 
 
 def is_valid(row: dict) -> bool:
-    """False for the 6 training pairs that have a hypothesis without any letter."""
+    """
+    False for the 6 training pairs that have a hypothesis without any letter.
+    """
     return all(any(c.isalpha() for c in row[h]) for h in HYPOTHESES)
 
 
 def stories(row: dict) -> list[str]:
-    """Both candidates as a story in time order: O1, hypothesis, O2."""
+    """
+    Both candidates as a story in time order: O1, hypothesis, O2.
+    """
     o1, o2 = row["observation_1"], row["observation_2"]
     return [f"{o1} {row[h]} {o2}" for h in HYPOTHESES]
 
@@ -38,13 +44,11 @@ class ARTDataModule(L.LightningDataModule):
         super().__init__()
         self.batch_size = batch_size
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-        # pads all stories of a batch to the same length: (batch, 2 candidates, tokens)
         self.collate = DataCollatorForMultipleChoice(self.tokenizer)
 
     def encode(self, row: dict) -> dict:
-        # the longest story has 63 tokens, so nothing needs to be truncated
         encoding = self.tokenizer(stories(row))
-        return {**encoding, "label": row["label"] - 1}  # labels 1/2 -> class index 0/1
+        return {**encoding, "label": row["label"] - 1}
 
     def setup(self, stage: str | None = None) -> None:
         if hasattr(self, "splits"):
