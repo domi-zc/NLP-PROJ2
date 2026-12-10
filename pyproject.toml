@@ -13,6 +13,8 @@ dependencies = [
     "pandas",
     "matplotlib",
     "ipykernel",
+    "bitsandbytes>=0.50.2",
+    "accelerate>=1.16.0",
 ]
 
 [dependency-groups]

@@ -1,4 +1,4 @@
-.PHONY: help setup train sweep agent
+.PHONY: help setup train sweep agent llm
 
 ARGS =
 SWEEP = grid
@@ -8,6 +8,7 @@ help:
 	@echo 'make train [ARGS="..."]                      one run (e.g. ARGS="--model random --learning_rate 1e-4")'
 	@echo 'make sweep [SWEEP=grid]                      create a W&B sweep, prints its id'
 	@echo 'make agent ID=<entity>/nlp-proj2/<sweep id>  run the sweep'
+	@echo 'make llm [ARGS="..."]                        LLM on validation (e.g. ARGS="--shots 4")'
 
 setup:
 	uv sync
@@ -20,3 +21,6 @@ sweep:
 
 agent:
 	uv run wandb agent $(ID)
+
+llm:
+	uv run python -m src.llm $(ARGS)
