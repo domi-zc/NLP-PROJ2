@@ -1,0 +1,26 @@
+# Weight decay 0.1 of the other sweeps (RoBERTa paper) against 0.01 (BERT paper) and
+# none, at the best configuration of grid.yaml and pretrained.yaml for both models
+# (learning rate 1e-5, batch size 16). 2 x 2 = 4 runs
+program: src/train.py
+project: nlp-proj2
+method: grid
+metric:
+  name: best_val_acc
+  goal: maximize
+parameters:
+  model:
+    values: [random, pretrained]
+  learning_rate:
+    value: 0.00001
+  batch_size:
+    value: 16
+  weight_decay:
+    values: [0, 0.01]
+command:
+  - ${env}
+  - python
+  - -m
+  - src.train
+  - ${args}
+  - --tags
+  - sweep

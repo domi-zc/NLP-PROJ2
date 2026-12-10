@@ -1,4 +1,6 @@
-"""Finetune model 1 (random weights) or model 2 (pretrained RoBERTa) on ART."""
+"""
+Finetune model 1 (random weights) or model 2 (pretrained RoBERTa) on ART.
+"""
 
 import argparse
 
@@ -14,10 +16,10 @@ from src.data import ARTDataModule
 from src.models import ARTModule
 
 WANDB_PROJECT = "nlp-proj2"
+GPU_BATCH = 32
 
 
 def parse_args() -> argparse.Namespace:
-    # defaults: finetuning setup of the RoBERTa paper (Liu et al., 2019, table 10)
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--model", choices=["random", "pretrained"], default="pretrained"
@@ -36,14 +38,14 @@ def main() -> None:
     args = parse_args()
     L.seed_everything(args.seed)
 
-    dm = ARTDataModule(batch_size=args.batch_size)
+    accumulate = max(1, args.batch_size // GPU_BATCH)
+    dm = ARTDataModule(batch_size=args.batch_size // accumulate)
     model = ARTModule(
         pretrained=args.model == "pretrained",
         learning_rate=args.learning_rate,
         weight_decay=args.weight_decay,
     )
 
-    # runs that differ only in the seed share a group: W&B shows their mean and spread
     group = (
         f"{args.model}-lr{args.learning_rate:g}-bs{args.batch_size}"
         f"-wd{args.weight_decay:g}"
@@ -61,7 +63,7 @@ def main() -> None:
         filename="best-{epoch}-{val_acc:.4f}",
         monitor="val_acc",
         mode="max",
-        save_weights_only=True,  # 0.5 GB; without the optimizer state (no resuming)
+        save_weights_only=True,
     )
     early_stopping = EarlyStopping(
         monitor="val_acc", mode="max", patience=args.patience
@@ -69,8 +71,9 @@ def main() -> None:
 
     trainer = L.Trainer(
         max_epochs=args.max_epochs,
-        precision="16-mixed",  # the RTX 2070 has no bfloat16
+        precision="16-mixed",
         gradient_clip_val=1.0,
+        accumulate_grad_batches=accumulate,
         logger=logger,
         callbacks=[checkpoint, early_stopping, LearningRateMonitor()],
         log_every_n_steps=20,

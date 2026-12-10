@@ -1,0 +1,24 @@
+# Both models reached their best validation accuracy at the smallest learning rate of
+# grid.yaml and pretrained.yaml (1e-5), i.e. at the edge of the search space. This
+# sweep adds one half-decade step lower, with the same batch sizes. 2 x 1 x 2 = 4 runs
+program: src/train.py
+project: nlp-proj2
+method: grid
+metric:
+  name: best_val_acc
+  goal: maximize
+parameters:
+  model:
+    values: [random, pretrained]
+  learning_rate:
+    value: 0.000003
+  batch_size:
+    values: [16, 32]
+command:
+  - ${env}
+  - python
+  - -m
+  - src.train
+  - ${args}
+  - --tags
+  - sweep
