@@ -31,23 +31,40 @@ def is_valid(row: dict) -> bool:
     return all(any(c.isalpha() for c in row[h]) for h in HYPOTHESES)
 
 
-def stories(row: dict) -> list[str]:
+def stories(row: dict, hypothesis_only: bool = False) -> list[str]:
     """
-    Both candidates as a story in time order: O1, hypothesis, O2.
+    Both candidates as a story in time order: O1, hypothesis, O2. With hypothesis_only
+    only the hypotheses, for a baseline that cannot use the observations.
     """
+    if hypothesis_only:
+        return [row[h] for h in HYPOTHESES]
     o1, o2 = row["observation_1"], row["observation_2"]
     return [f"{o1} {row[h]} {o2}" for h in HYPOTHESES]
 
 
+def with_other_observations(rows: list[dict]) -> list[dict]:
+    """
+    For the perturbation test: every pair gets the observations of the next pair (the
+    last pair those of the first), so the hypotheses no longer fit the story.
+    """
+    observations = ["observation_1", "observation_2"]
+    following = rows[1:] + rows[:1]
+    return [
+        {**row, **{key: other[key] for key in observations}}
+        for row, other in zip(rows, following)
+    ]
+
+
 class ARTDataModule(L.LightningDataModule):
-    def __init__(self, batch_size: int = 32):
+    def __init__(self, batch_size: int = 32, hypothesis_only: bool = False):
         super().__init__()
         self.batch_size = batch_size
+        self.hypothesis_only = hypothesis_only
         self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
         self.collate = DataCollatorForMultipleChoice(self.tokenizer)
 
     def encode(self, row: dict) -> dict:
-        encoding = self.tokenizer(stories(row))
+        encoding = self.tokenizer(stories(row, self.hypothesis_only))
         return {**encoding, "label": row["label"] - 1}
 
     def setup(self, stage: str | None = None) -> None:

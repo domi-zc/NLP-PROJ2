@@ -61,9 +61,12 @@ def evaluate(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("checkpoints", nargs="+", help="best-*.ckpt files")
+    parser.add_argument(
+        "--hypothesis_only", action="store_true", help="checkpoints of this baseline"
+    )
     args = parser.parse_args()
 
-    dm = ARTDataModule(batch_size=64)
+    dm = ARTDataModule(batch_size=64, hypothesis_only=args.hypothesis_only)
     dm.setup()
     splits = load_splits()
     data = {split: splits[split].to_pandas() for split in ["validation", "test"]}
@@ -85,10 +88,10 @@ def main() -> None:
             }
         )
         run.finish()
-        rows.append({"model": name.split("-")[0], **results})
+        rows.append({"group": name.rsplit("-seed", 1)[0], **results})
 
     columns = ["train_acc", "val_acc", "test_acc"]
-    accuracies = pd.DataFrame(rows).groupby("model")[columns]
+    accuracies = pd.DataFrame(rows).groupby("group")[columns]
     print((accuracies.agg(["mean", "std"]) * 100).round(1).to_string())
 
 

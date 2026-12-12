@@ -30,6 +30,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max_epochs", type=int, default=10)
     parser.add_argument("--patience", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--hypothesis_only", action="store_true", help="input without observations"
+    )
     parser.add_argument("--tags", nargs="*", default=[])
     return parser.parse_args()
 
@@ -39,15 +42,19 @@ def main() -> None:
     L.seed_everything(args.seed)
 
     accumulate = max(1, args.batch_size // GPU_BATCH)
-    dm = ARTDataModule(batch_size=args.batch_size // accumulate)
+    dm = ARTDataModule(
+        batch_size=args.batch_size // accumulate,
+        hypothesis_only=args.hypothesis_only,
+    )
     model = ARTModule(
         pretrained=args.model == "pretrained",
         learning_rate=args.learning_rate,
         weight_decay=args.weight_decay,
     )
 
+    variant = f"{args.model}-hypothesis-only" if args.hypothesis_only else args.model
     group = (
-        f"{args.model}-lr{args.learning_rate:g}-bs{args.batch_size}"
+        f"{variant}-lr{args.learning_rate:g}-bs{args.batch_size}"
         f"-wd{args.weight_decay:g}"
     )
     name = f"{group}-seed{args.seed}"
