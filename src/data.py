@@ -2,9 +2,9 @@
 ART data: load the parquet files, turn each pair into two stories, build batches.
 """
 
-from pathlib import Path
-
 import lightning as L
+
+from pathlib import Path
 from datasets import DatasetDict, load_dataset
 from torch.utils.data import DataLoader
 from transformers import AutoTokenizer, DataCollatorForMultipleChoice

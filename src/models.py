@@ -4,6 +4,7 @@ Models 1 and 2: RoBERTa gives each candidate story a score, the higher score win
 
 import lightning as L
 import torch
+
 from transformers import AutoConfig, AutoModelForMultipleChoice
 
 from src.data import MODEL_NAME
@@ -13,8 +14,8 @@ Batch = dict[str, torch.Tensor]
 
 def build_model(pretrained: bool) -> torch.nn.Module:
     """
-    Model 2 loads the pretrained weights. Model 1 gets the same architecture (same
-    config: 12 layers, hidden size 768, ...) with randomly initialized weights.
+    Model 2 loads the pretrained weights. Model 1 gets the same architecture
+    with randomly initialized weights.
     """
     if pretrained:
         return AutoModelForMultipleChoice.from_pretrained(MODEL_NAME)

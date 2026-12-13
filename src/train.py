@@ -3,8 +3,8 @@ Finetune model 1 (random weights) or model 2 (pretrained RoBERTa) on ART.
 """
 
 import argparse
-
 import lightning as L
+
 from lightning.pytorch.callbacks import (
     EarlyStopping,
     LearningRateMonitor,

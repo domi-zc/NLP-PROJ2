@@ -5,12 +5,12 @@ and the results are added to the W&B run of each checkpoint.
 """
 
 import argparse
-from pathlib import Path
-
 import pandas as pd
 import torch
 import torch.nn.functional as F
 import wandb
+
+from pathlib import Path
 
 from src.data import ARTDataModule, load_splits
 from src.models import ARTModule

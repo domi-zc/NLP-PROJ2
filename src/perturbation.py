@@ -6,9 +6,9 @@ observations gets worse without them and even more with observations that do not
 """
 
 import argparse
-from pathlib import Path
-
 import pandas as pd
+
+from pathlib import Path
 from torch.utils.data import DataLoader
 
 from src.data import ARTDataModule, load_splits, with_other_observations
