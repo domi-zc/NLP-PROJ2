@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Baseline that sees only the two hypotheses, not the observations: how far do cues in
-# the hypotheses alone go on validation and on test? Same configuration and the same
-# five seeds as the main runs, then train/val/test accuracy of the best checkpoints.
+# Baseline without the observations: how far do cues in the hypotheses alone go?
+# Same configuration and seeds as the main runs, then evaluation.
 
 CONFIG="--learning_rate 1e-5 --batch_size 16 --weight_decay 0.1 --hypothesis_only"
 for s in 42 3 4 13 21; do
