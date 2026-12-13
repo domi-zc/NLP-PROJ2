@@ -1,7 +1,5 @@
-# Larger batches than in grid.yaml (16, 32), up to 16 times the smallest one. A larger
-# batch gives fewer but less noisy update steps, so the best learning rate usually
-# rises: the three learning rates from the best one of grid.yaml upwards. Batches larger
-# than 32 use gradient accumulation (see src/train.py). 2 x 3 x 3 = 18 runs
+# Larger batches, run in parts of 32 (gradient accumulation, see src/train.py).
+# Larger batches usually need a larger learning rate, hence 1e-5 to 1e-4.
 program: src/train.py
 project: nlp-proj2
 method: grid

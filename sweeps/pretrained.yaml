@@ -1,6 +1,4 @@
-# Model 2 again, after a bug fix: in the first sweep (grid.yaml) the pretrained model
-# trained in eval mode, i.e. without dropout (from_pretrained returns eval mode).
-# Same search space as grid.yaml, so models 1 and 2 stay comparable. 5 x 2 = 10 runs
+# grid.yaml again for model 2 after the dropout fix (it had trained without dropout).
 program: src/train.py
 project: nlp-proj2
 method: grid

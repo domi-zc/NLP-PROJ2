@@ -1,6 +1,4 @@
-# Both models reached their best validation accuracy at the smallest learning rate of
-# grid.yaml and pretrained.yaml (1e-5), i.e. at the edge of the search space. This
-# sweep adds one half-decade step lower, with the same batch sizes. 2 x 1 x 2 = 4 runs
+# The best learning rate (1e-5) was at the edge of the search space: one step lower.
 program: src/train.py
 project: nlp-proj2
 method: grid
