@@ -20,6 +20,7 @@ dependencies = [
     { name = "matplotlib" },
     { name = "pandas" },
     { name = "torch" },
+    { name = "tqdm" },
     { name = "transformers" },
     { name = "wandb" },
 ]
@@ -39,6 +40,7 @@ requires-dist = [
     { name = "matplotlib" },
     { name = "pandas" },
     { name = "torch", index = "https://download.pytorch.org/whl/cu126" },
+    { name = "tqdm", specifier = ">=4.70.1" },
     { name = "transformers" },
     { name = "wandb" },
 ]
