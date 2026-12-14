@@ -1,0 +1,61 @@
+run,split,input,acc
+random-lr1e-05-bs16-wd0.1-seed42,val,full input,0.6669999957084656
+random-lr1e-05-bs16-wd0.1-seed42,val,no observations,0.6389999985694885
+random-lr1e-05-bs16-wd0.1-seed42,val,observations of another story,0.6589999794960022
+random-lr1e-05-bs16-wd0.1-seed42,test,full input,0.5430809259414673
+random-lr1e-05-bs16-wd0.1-seed42,test,no observations,0.5228459239006042
+random-lr1e-05-bs16-wd0.1-seed42,test,observations of another story,0.5378590226173401
+random-lr1e-05-bs16-wd0.1-seed3,val,full input,0.6600000262260437
+random-lr1e-05-bs16-wd0.1-seed3,val,no observations,0.6470000147819519
+random-lr1e-05-bs16-wd0.1-seed3,val,observations of another story,0.6489999890327454
+random-lr1e-05-bs16-wd0.1-seed3,test,full input,0.5339425802230835
+random-lr1e-05-bs16-wd0.1-seed3,test,no observations,0.5522193312644958
+random-lr1e-05-bs16-wd0.1-seed3,test,observations of another story,0.5489556193351746
+random-lr1e-05-bs16-wd0.1-seed4,val,full input,0.6729999780654907
+random-lr1e-05-bs16-wd0.1-seed4,val,no observations,0.6589999794960022
+random-lr1e-05-bs16-wd0.1-seed4,val,observations of another story,0.6579999923706055
+random-lr1e-05-bs16-wd0.1-seed4,test,full input,0.5430809259414673
+random-lr1e-05-bs16-wd0.1-seed4,test,no observations,0.5535247921943665
+random-lr1e-05-bs16-wd0.1-seed4,test,observations of another story,0.5456919074058533
+random-lr1e-05-bs16-wd0.1-seed13,val,full input,0.6549999713897705
+random-lr1e-05-bs16-wd0.1-seed13,val,no observations,0.6520000100135803
+random-lr1e-05-bs16-wd0.1-seed13,val,observations of another story,0.6499999761581421
+random-lr1e-05-bs16-wd0.1-seed13,test,full input,0.5404699444770813
+random-lr1e-05-bs16-wd0.1-seed13,test,no observations,0.545039176940918
+random-lr1e-05-bs16-wd0.1-seed13,test,observations of another story,0.5502610802650452
+random-lr1e-05-bs16-wd0.1-seed21,val,full input,0.6660000085830688
+random-lr1e-05-bs16-wd0.1-seed21,val,no observations,0.6650000214576721
+random-lr1e-05-bs16-wd0.1-seed21,val,observations of another story,0.6579999923706055
+random-lr1e-05-bs16-wd0.1-seed21,test,full input,0.5411227345466614
+random-lr1e-05-bs16-wd0.1-seed21,test,no observations,0.5306788682937622
+random-lr1e-05-bs16-wd0.1-seed21,test,observations of another story,0.5489556193351746
+pretrained-lr1e-05-bs16-wd0.1-seed42,val,full input,0.9089999794960022
+pretrained-lr1e-05-bs16-wd0.1-seed42,val,no observations,0.7400000095367432
+pretrained-lr1e-05-bs16-wd0.1-seed42,val,observations of another story,0.6660000085830688
+pretrained-lr1e-05-bs16-wd0.1-seed42,test,full input,0.6860313415527344
+pretrained-lr1e-05-bs16-wd0.1-seed42,test,no observations,0.5842036604881287
+pretrained-lr1e-05-bs16-wd0.1-seed42,test,observations of another story,0.5691906213760376
+pretrained-lr1e-05-bs16-wd0.1-seed3,val,full input,0.8960000276565552
+pretrained-lr1e-05-bs16-wd0.1-seed3,val,no observations,0.7440000176429749
+pretrained-lr1e-05-bs16-wd0.1-seed3,val,observations of another story,0.6759999990463257
+pretrained-lr1e-05-bs16-wd0.1-seed3,test,full input,0.6618798971176147
+pretrained-lr1e-05-bs16-wd0.1-seed3,test,no observations,0.5711488127708435
+pretrained-lr1e-05-bs16-wd0.1-seed3,test,observations of another story,0.5522193312644958
+pretrained-lr1e-05-bs16-wd0.1-seed4,val,full input,0.8989999890327454
+pretrained-lr1e-05-bs16-wd0.1-seed4,val,no observations,0.7329999804496765
+pretrained-lr1e-05-bs16-wd0.1-seed4,val,observations of another story,0.6919999718666077
+pretrained-lr1e-05-bs16-wd0.1-seed4,test,full input,0.6762402057647705
+pretrained-lr1e-05-bs16-wd0.1-seed4,test,no observations,0.5678851008415222
+pretrained-lr1e-05-bs16-wd0.1-seed4,test,observations of another story,0.5535247921943665
+pretrained-lr1e-05-bs16-wd0.1-seed13,val,full input,0.9020000100135803
+pretrained-lr1e-05-bs16-wd0.1-seed13,val,no observations,0.7409999966621399
+pretrained-lr1e-05-bs16-wd0.1-seed13,val,observations of another story,0.6729999780654907
+pretrained-lr1e-05-bs16-wd0.1-seed13,test,full input,0.6775456666946411
+pretrained-lr1e-05-bs16-wd0.1-seed13,test,no observations,0.5685378313064575
+pretrained-lr1e-05-bs16-wd0.1-seed13,test,observations of another story,0.5750652551651001
+pretrained-lr1e-05-bs16-wd0.1-seed21,val,full input,0.8949999809265137
+pretrained-lr1e-05-bs16-wd0.1-seed21,val,no observations,0.7409999966621399
+pretrained-lr1e-05-bs16-wd0.1-seed21,val,observations of another story,0.6970000267028809
+pretrained-lr1e-05-bs16-wd0.1-seed21,test,full input,0.6697127819061279
+pretrained-lr1e-05-bs16-wd0.1-seed21,test,no observations,0.5665796399116516
+pretrained-lr1e-05-bs16-wd0.1-seed21,test,observations of another story,0.5593994855880737
